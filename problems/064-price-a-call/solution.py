@@ -20,7 +20,6 @@ def cost_report(calls, prices):
     unknown_model=set()
     model_list={}
 
-    sum_list = 0 
     for call in calls:
         model = call['model']
         
@@ -34,27 +33,11 @@ def cost_report(calls, prices):
             for usage in call['usage']:
                 model_list[model][usage]+=call['usage'][usage]
 
-    # sum_list+=next(iter(call['usage'].values()))
-    
-    # return sum_list
-    # for model in model_list:
-    #     print(model_list[model])    
     cost_model = {model : call_cost(usage=model_list[model],price=prices[model]) for model in model_list}
-    # print(cost_model)
+
     return {
         'by_model':cost_model,
         'total':sum(cost_model.values()),
         'unknown':sorted(list(unknown_model))
     }
-    # return cost_model
-    # return {
-    #     'by_model':{model:cost_model},
-    #     'total': cost_model,
-    #     'unknown':[]
-    # }
-    
-    # return [call['usage'] for call in calls]
 
-    return None
-
-    return {'by_model':calls['model'], 'total':list_cost}
