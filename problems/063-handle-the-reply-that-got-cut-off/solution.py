@@ -12,7 +12,7 @@ def complete(llm, messages, max_tokens=200, max_continues=3):
             return {'text':reply, 'status':'complete'}
 
         elif response.stop_reason=='max_tokens':
-            messages_copy+= [{'role':'assistant', 'content':response.text}] + [{'role':'user','content':' max _tokens continue from where you did stop'}]
+            messages_copy+= [{'role':'assistant', 'content':response.text}] + [{'role':'user','content':'continue from where you did stop'}]
             
 
             response= llm.messages.create(messages=messages_copy, max_tokens=max_tokens)
