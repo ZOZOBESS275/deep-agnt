@@ -22,9 +22,10 @@ def measure(model, build, tickets):
     true_code=0
     tokens=0
     accuracy=0
+    mean_tokens=0
 
     if len(tickets)==0:
-        return {'accuracy': accuracy, 'tokens':tokens}
+        return {'accuracy': accuracy, 'tokens':mean_tokens}
 
     for ticket, code in tickets:
     
