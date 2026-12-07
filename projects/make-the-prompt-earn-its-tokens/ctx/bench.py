@@ -39,4 +39,5 @@ def measure(model, build, tickets):
 
     accuracy = true_code/len(tickets)
     mean_tokens = int(tokens/len(tickets))
+
     return {'accuracy':round(accuracy,3), 'tokens': mean_tokens}
