@@ -14,3 +14,28 @@ def route(model, system, messages):
         for sentence in content:
             return code_of(sentence['text']), reply['usage']['input_tokens']
     return None, None
+
+
+def measure(model, build, tickets):
+    
+    reply = []
+    true_code=0
+    tokens=0
+    accuracy=0
+
+    if len(tickets)==0:
+        return {'accuracy': accuracy, 'tokens':tokens}
+
+    for ticket, code in tickets:
+    
+        system, messages = build(ticket)
+
+        reply = route(model,system, messages)
+
+        if reply[0]==code:
+            true_code+=1
+
+        tokens+=reply[1]
+
+
+    return {'accuracy':true_code/len(tickets), 'tokens':tokens/len(tickets)}
