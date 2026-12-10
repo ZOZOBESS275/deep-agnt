@@ -11,3 +11,8 @@ def legend():
         code_mean+=f'{code}: {meaning}\n'
 
     return code_mean
+
+
+def with_legend(ticket):
+    
+    return f'{TASK_LINE}\n Queues: \n {legend()} \n {ANSWER_LINE}', [{"role": "user", "content": f"Ticket: {ticket}"}]
