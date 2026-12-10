@@ -22,6 +22,6 @@ def with_rules(ticket):
     
     rules_str=''
     for rule in RULES:
-        rules_str+=rule+'- '
+        rules_str+='- '+rule
 
     return f'{TASK_LINE}\n Queues: \n {legend()} \n {RULES_HEADER} \n {rules_str} \n {ANSWER_LINE}', [{"role": "user", "content": f"Ticket: {ticket}"}]
