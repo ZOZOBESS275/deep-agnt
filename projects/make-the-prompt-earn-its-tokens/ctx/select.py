@@ -17,3 +17,14 @@ def pick_rules(jev, ticket, rules, k=3):
     index_rule = [int(k) for k,v in sorted(answers.items(), reverse=True, key = lambda item: item[1]['score'])[:k]]
     
     return [RULES[index] for index in index_rule]
+
+
+def with_picked_rules(jev, ticket, k=3):
+    
+    rules = pick_rules(jev,ticket,RULES,k)
+    
+    rules_str=''
+    for rule in rules:
+        rules_str+='- '+rule
+
+    return f'{TASK_LINE}\n Queues: \n {legend()} \n {RULES_HEADER} \n {rules_str} \n {ANSWER_LINE}', [{"role": "user", "content": f"Ticket: {ticket}"}]
