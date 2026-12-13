@@ -8,3 +8,12 @@ def rule_questions(ticket, rules):
         rule_question[str(i)]= {'type':'score', 'instructions': f'{ticket} Rule:{rule}', 'criteria': criteria}
     
     return rule_question
+
+
+def pick_rules(jev, ticket, rules, k=3):
+    
+    answers = jev.ask({'ticket':ticket}, rule_questions(ticket,rules))
+
+    index_rule = [int(k) for k,v in sorted(answers.items(), reverse=True, key = lambda item: item[1]['score'])[:k]]
+    
+    return [RULES[index] for index in index_rule]
