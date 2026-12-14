@@ -5,7 +5,7 @@ def rule_questions(ticket, rules):
 
     for i,rule in enumerate(rules):
 
-        rule_question[str(i)]= {'type':'score', 'instructions': f'{ticket} Rule:{rule}', 'criteria': criteria}
+        rule_question[str(i)]= {'type':'score', 'instructions': f'Does this rule apply to the ticket? "{rule}"', 'criteria': criteria}
     
     return rule_question
 
