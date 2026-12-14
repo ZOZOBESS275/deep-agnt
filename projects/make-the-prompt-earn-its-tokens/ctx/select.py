@@ -28,3 +28,21 @@ def with_picked_rules(jev, ticket, k=3):
         rules_str+='- '+rule
 
     return f'{TASK_LINE}\n Queues: \n {legend()} \n {RULES_HEADER} \n {rules_str} \n {ANSWER_LINE}', [{"role": "user", "content": f"Ticket: {ticket}"}]
+
+
+def pick_examples(jev, ticket, pool, k=2):
+    
+    pool_question = {}
+    criteria = ["unrelated", "related", "same kind of problem"]
+
+    for i, example in enumerate(pool):
+
+        pool_question[str(i)]= {'type':'score', 'instructions': f'{ticket} Example:{example}', 'criteria': criteria}
+
+
+    answers = jev.ask({'ticket':ticket}, pool_question)
+
+    index_rule = [int(k) for k,v in sorted(answers.items(), reverse=True, key = lambda item: item[1]['score'])[:k]]
+    
+    # return sorted(answers.items(), reverse=True, key = lambda item: item[1]['score'])[:k]
+    return [POOL[index] for index in index_rule]
