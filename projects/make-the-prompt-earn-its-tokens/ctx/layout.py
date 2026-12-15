@@ -43,4 +43,4 @@ def cacheable_share(systems):
         char_length+=len(system)
 
     mean_char = char_length/len(systems)
-    return len(prefix)/mean_char
+    return round(len(prefix)/mean_char,3)
