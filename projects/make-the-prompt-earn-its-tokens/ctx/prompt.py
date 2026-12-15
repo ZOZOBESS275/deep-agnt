@@ -20,8 +20,11 @@ def with_legend(ticket):
 
 def with_rules(ticket):
     
-    rules_str=''
-    for rule in RULES:
-        rules_str+='- '+rule
-
-    return f'{TASK_LINE}\n Queues: \n {legend()}\n{RULES_HEADER} \n {rules_str} \n {ANSWER_LINE}', [{"role": "user", "content": f"Ticket: {ticket}"}]
+    rules_block = "\n".join(f"- {rule}" for rule in RULES)
+    system = (
+        f"{TASK_LINE}\n\n"
+        f"Queues:\n{legend()}\n\n"
+        f"{RULES_HEADER}\n{rules_block}\n\n"
+        f"{ANSWER_LINE}"
+    )
+    return system, [{"role": "user", "content": f"Ticket: {ticket}"}]
