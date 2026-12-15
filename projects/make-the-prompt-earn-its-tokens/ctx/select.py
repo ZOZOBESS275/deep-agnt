@@ -23,11 +23,14 @@ def with_picked_rules(jev, ticket, k=3):
     
     rules = pick_rules(jev,ticket,RULES,k)
     
-    rules_str=''
-    for rule in rules:
-        rules_str+='- '+rule
-
-    return f'{TASK_LINE}\n Queues: \n {legend()} \n {RULES_HEADER} \n {rules_str} \n {ANSWER_LINE}', [{"role": "user", "content": f"Ticket: {ticket}"}]
+    rules_block = "\n".join(f"- {rule}" for rule in rules)
+    system = (
+        f"{TASK_LINE}\n\n"
+        f"Queues:\n{legend()}\n\n"
+        f"{RULES_HEADER}\n{rules_block}\n\n"
+        f"{ANSWER_LINE}"
+    )
+    return system, [{"role": "user", "content": f"Ticket: {ticket}"}]
 
 
 def pick_examples(jev, ticket, pool, k=2):
