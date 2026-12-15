@@ -21,9 +21,9 @@ def ladder(model, jev, tickets):
     for stage in stages(jev):
         
         systems = [stage[1](ticket)[0] for ticket in tickets]
-        # print(systems)
+
         measure_result = measure(model, stage[1], tickets)
-        # print(measure_result)
+
         list_ticket.append({
             'stage':stage[0],
             'accuracy':measure_result['accuracy'],
