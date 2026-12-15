@@ -32,3 +32,29 @@ def ladder(model, jev, tickets):
             })
 
     return list_ticket
+
+
+def verdict(rows):
+    
+    comparaison_list = {}
+
+    for i in range(1,len(rows)):
+
+        past_row = rows[i-1]
+        current_row = rows[i]
+
+        if current_row['accuracy']> past_row['accuracy']:
+            comparaison_list[current_row['stage']]='earned'
+            
+        
+        elif current_row['accuracy']== past_row['accuracy'] and (current_row['tokens']< past_row['tokens'] or current_row['cacheable'] > past_row['cacheable']):
+            comparaison_list[current_row['stage']]='earned'
+            
+        
+        elif current_row['accuracy']== past_row['accuracy'] and not(current_row['tokens']< past_row['tokens'] or current_row['cacheable'] > past_row['cacheable']):
+            comparaison_list[current_row['stage']]='cut'
+        
+        else:
+            comparaison_list[current_row['stage']]='hurt'
+
+    return comparaison_list
