@@ -25,9 +25,9 @@ def with_picked_rules(jev, ticket, k=3):
     
     rules_block = "\n".join(f"- {rule}" for rule in rules)
     system = (
-        f"{TASK_LINE}\n\n"
-        f"Queues:\n{legend()}\n\n"
-        f"{RULES_HEADER}\n{rules_block}\n\n"
+        f"{TASK_LINE}\n"
+        f"Queues:\n{legend()}\n"
+        f"{RULES_HEADER}\n{rules_block}\n"
         f"{ANSWER_LINE}"
     )
     return system, [{"role": "user", "content": f"Ticket: {ticket}"}]
