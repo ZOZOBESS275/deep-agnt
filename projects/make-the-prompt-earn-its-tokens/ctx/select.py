@@ -46,3 +46,17 @@ def pick_examples(jev, ticket, pool, k=2):
     
     
     return [POOL[index] for index in index_rule]
+
+
+def with_examples(jev, ticket):
+    
+    examples = pick_examples(jev, ticket, POOL)
+    system_prompt , messages = with_picked_rules(jev, ticket, 2)
+
+    temp_messages = []
+    for example in reversed(examples):
+        temp_messages += [{"role": "user", "content": f"Ticket: {example[0]}"}] + [{"role": "assistant", "content": f"{example[1]}"}]  
+
+    messages = temp_messages + messages
+
+    return system_prompt, messages
