@@ -2,7 +2,7 @@
 
 Context engineering as a measured ladder: one routing task, one benchmark, and a prompt built up one piece at a time, each piece scored on accuracy, tokens and what a cache can reuse, with a verdict on which pieces stay. 20 functions, a real model and Jev.
 
-Built step by step on [Deep-Agnt](https://deep-agnt.com/projects/context-ladder): 13 of 20 steps passed, each graded by tests.
+Built step by step on [Deep-Agnt](https://deep-agnt.com/projects/context-ladder): 14 of 20 steps passed, each graded by tests.
 
 - [x] Step 1: The code in a reply
 - [x] Step 2: Route one ticket
@@ -17,3 +17,4 @@ Built step by step on [Deep-Agnt](https://deep-agnt.com/projects/context-ladder)
 - [x] Step 11: The examples that fit
 - [x] Step 12: Put the examples in
 - [x] Step 13: Stable first, variable last
+- [x] Step 14: How much a cache can reuse
