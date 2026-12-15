@@ -37,12 +37,12 @@ def pick_examples(jev, ticket, pool, k=2):
 
     for i, example in enumerate(pool):
 
-        pool_question[str(i)]= {'type':'score', 'instructions': f'{ticket} Example:{example}', 'criteria': criteria}
+        pool_question[str(i)]= {'type':'score', 'instructions': f'How closely does this example match the problem in the ticket?\n Example:"{example}"', 'criteria': criteria}
 
 
     answers = jev.ask({'ticket':ticket}, pool_question)
 
     index_rule = [int(k) for k,v in sorted(answers.items(), reverse=True, key = lambda item: item[1]['score'])[:k]]
     
-    # return sorted(answers.items(), reverse=True, key = lambda item: item[1]['score'])[:k]
+    
     return [POOL[index] for index in index_rule]
