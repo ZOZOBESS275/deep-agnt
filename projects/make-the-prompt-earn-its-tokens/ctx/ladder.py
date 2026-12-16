@@ -58,3 +58,17 @@ def verdict(rows):
             comparaison_list[current_row['stage']]='hurt'
 
     return comparaison_list
+
+
+def report(rows):
+
+    verdict_list = {**{rows[0]['stage']:'baseline'},**verdict(rows)}
+    
+    header = 'stage | accuracy | tokens | cacheable | verdict\n'
+
+    body = ''
+
+    for row in rows:
+        body += f"""{row['stage']} | {row['accuracy']:.0%} | {row['tokens']} | {row['cacheable']:.2f} | {verdict_list[row['stage']]}\n"""
+
+    return header + body
