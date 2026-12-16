@@ -61,14 +61,14 @@ def verdict(rows):
 
 
 def report(rows):
+    verdicts = verdict(rows) if rows else {}
+    lines = ["stage | accuracy | tokens | cacheable | verdict"]
 
-    verdict_list = {**{rows[0]['stage']:'baseline'},**verdict(rows)}
-    
-    header = 'stage | accuracy | tokens | cacheable | verdict\n'
+    for i, row in enumerate(rows):
+        stage = row["stage"]
+        row_verdict = "baseline" if i == 0 else verdicts[stage]
+        lines.append(
+            f"{stage} | {row['accuracy']:.0%} | {row['tokens']} | {row['cacheable']:.2f} | {row_verdict}"
+        )
 
-    body = ''
-
-    for row in rows:
-        body += f"""{row['stage']} | {row['accuracy']:.0%} | {row['tokens']} | {row['cacheable']:.2f} | {verdict_list[row['stage']]}\n"""
-
-    return header + body
+    return "\n".join(lines)
