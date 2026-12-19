@@ -23,3 +23,16 @@ def tool_specs():
         tool_spec('grep', None, None, ['pattern']),
         tool_spec('run_tests', None, None, None)
     ]
+
+
+def format_tests(result):
+    
+    test_results = f'{result.get('summary')}\n' 
+    failures = result.get('failures',[])
+    if failures==[]:
+        return test_results
+    
+    failure_str = '\n  '.join(failures)
+    test_results+='  '+failure_str
+
+    return test_results
