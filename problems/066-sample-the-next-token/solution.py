@@ -5,15 +5,9 @@ def next_token_probs(logits, temperature=1.0, top_p=1.0):
     """Turn logits into probabilities, applying temperature and top-p."""
     largest_logit = max(logits)
     if temperature==0:
-        token_proba=[]
-        for logit in logits:
-            print(logit)
-            if logit==largest_logit and 1 not in token_proba:
-                token_proba.append(1)
-            else:
-                token_proba.append(0)
-        return token_proba
-        # return [1 if logit==largest_logit else 0 for logit in logits]
+        best_idx = logits.index(largest_logit)
+        return [1.0 if i == best_idx else 0.0 for i in range(len(logits))]
+
     softmax_logits = [math.exp((logit-largest_logit)/temperature) for logit in logits]
     sum_exp = sum(softmax_logits)
     
