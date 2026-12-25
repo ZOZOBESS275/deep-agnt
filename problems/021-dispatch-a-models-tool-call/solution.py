@@ -14,6 +14,7 @@ def dispatch(response, registry):
             })
         except ToolError as e:
             tool_request.append({
+                'tool_use_id':tool_call.id,
                 'content': e,
                 'is_error':True
             })
